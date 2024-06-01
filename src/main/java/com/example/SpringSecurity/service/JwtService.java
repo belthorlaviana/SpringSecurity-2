@@ -1,8 +1,8 @@
 package com.example.SpringSecurity.service;
 
-import com.example.SpringSecurity.entity.User;
+import org.springframework.security.core.userdetails.UserDetails;
 
 public interface JwtService {
 
-	String getToken(User user);
+	String getToken(UserDetails user);
 }

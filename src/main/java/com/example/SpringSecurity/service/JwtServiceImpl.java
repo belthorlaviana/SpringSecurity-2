@@ -22,7 +22,7 @@ public class JwtServiceImpl implements JwtService {
 	
 	
 	@Override
-	public String getToken(User user) {
+	public String getToken(UserDetails user) {
 
 		return getToken(new HashMap<>(),user );
 	}

@@ -1,6 +1,9 @@
 package com.example.SpringSecurity.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -22,11 +25,20 @@ public class AuthServiceImpl implements AuthService {
 	@Autowired
 	private PasswordEncoder passwordEncoder;
 	
+	@Autowired
+	private AuthenticationManager authenticationManager;
+	
 	
 	@Override
 	public AuthResponse login(LoginRequest request) {
-		// TODO Auto-generated method stub
-		return null;
+		
+		authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
+		UserDetails user = userService.findUserByusername(request.getUsername()).orElseThrow();
+		
+		return AuthResponse
+				.builder()
+				.token(jwtService.getToken(user))
+				.build();
 	}
 
 	@Override
