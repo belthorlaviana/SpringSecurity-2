@@ -1,5 +1,6 @@
-package com.example.SpringSecurity.config;
+package com.example.SpringSecurity.securityconfig;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -13,15 +14,14 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.example.SpringSecurity.service.UserService;
 
-import lombok.RequiredArgsConstructor;
-
 @Configuration
-@RequiredArgsConstructor
-public class ApplicationConfig {
+public class AuthenticationConfig {
 
-    private final UserService userService;
+	@Autowired
+    private UserService userService;
 
-    @Bean
+    
+	@Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception
     {
         return config.getAuthenticationManager();
