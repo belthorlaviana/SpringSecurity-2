@@ -31,11 +31,11 @@ public class AuthServiceImpl implements AuthService {
 	
 	@Override
 	public AuthResponse login(LoginRequest request) {
-		
-		authenticationManager.authenticate(
-				new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
+
+		authenticationManager
+				.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
 		UserDetails user = userService.findUserByusername(request.getUsername()).orElseThrow();
-		
+
 		return AuthResponse
 				.builder()
 				.token(jwtService.getToken(user))
