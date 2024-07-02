@@ -10,17 +10,32 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+/**
+ * The Class SecurityConfig.
+ */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 	
+	/** The jwt authentication filter. */
 	@Autowired
 	private  JwtAuthenticationFilter jwtAuthenticationFilter;
-	
+
+	/** The auth provider. */
 	@Autowired
 	private  AuthenticationProvider authProvider;
 	
 
+	/**
+	 * Los endpoint /auth/** y sus hijos no necesitan estar autenticados para acceder a los recursos
+	 * el resto de endpoint se necesita estar autenticado para acceder a los recursos
+	 * 
+	 * Para todas las peticiones se ejecuta primero el filtro ".addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)" 
+	 *
+	 * @param http the http
+	 * @return the security filter chain
+	 * @throws Exception the exception
+	 */
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
