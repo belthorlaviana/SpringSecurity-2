@@ -14,36 +14,60 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.example.SpringSecurity.service.UserService;
 
+/**
+ * The Class AuthenticationConfig.
+ */
 @Configuration
 public class AuthenticationConfig {
 
+	/** The user service. */
 	@Autowired
-    private UserService userService;
+	private UserService userService;
 
-    
+	
+	/**
+	 * Authentication manager.
+	 *
+	 * @param config the config
+	 * @return the authentication manager
+	 * @throws Exception the exception
+	 */
 	@Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception
-    {
-        return config.getAuthenticationManager();
-    }
+	public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+		return config.getAuthenticationManager();
+	}
 
-    @Bean
-    public AuthenticationProvider authenticationProvider()
-    {
-        DaoAuthenticationProvider authenticationProvider= new DaoAuthenticationProvider();
-        authenticationProvider.setUserDetailsService(userDetailService());
-        authenticationProvider.setPasswordEncoder(passwordEncoder());
-        return authenticationProvider;
-    }
+	/**
+	 * Authentication provider.
+	 *
+	 * @return the authentication provider
+	 */
+	@Bean
+	public AuthenticationProvider authenticationProvider() {
+		DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
+		authenticationProvider.setUserDetailsService(userDetailService());
+		authenticationProvider.setPasswordEncoder(passwordEncoder());
+		return authenticationProvider;
+	}
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
+	/**
+	 * Password encoder.
+	 *
+	 * @return the password encoder
+	 */
+	@Bean
+	public PasswordEncoder passwordEncoder() {
+		return new BCryptPasswordEncoder();
+	}
 
-    @Bean
-    public UserDetailsService userDetailService() {
-        return username -> userService.findUserByusername(username)
-        .orElseThrow(()-> new UsernameNotFoundException("User not fournd"));
-    }
+	/**
+	 * User detail service.
+	 *
+	 * @return the user details service
+	 */
+	@Bean
+	public UserDetailsService userDetailService() {
+		return username -> userService.findUserByusername(username)
+				.orElseThrow(() -> new UsernameNotFoundException("User not fournd"));
+	}
 }
