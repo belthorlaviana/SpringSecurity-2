@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.SpringSecurity.dto.auth.request.LoginRequest;
 import com.example.SpringSecurity.dto.auth.request.RegisterRequest;
 import com.example.SpringSecurity.dto.auth.response.AuthResponse;
-import com.example.SpringSecurity.service.AuthService;
+import com.example.SpringSecurity.service.security.AuthService;
 
 /**
  * The Class AuthController.

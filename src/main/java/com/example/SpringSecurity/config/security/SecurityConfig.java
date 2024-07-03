@@ -1,4 +1,4 @@
-package com.example.SpringSecurity.securityconfig;
+package com.example.SpringSecurity.config.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -27,8 +27,8 @@ public class SecurityConfig {
 	
 
 	/**
-	 * Los endpoint /auth/** y sus hijos no necesitan estar autenticados para acceder a los recursos
-	 * el resto de endpoint se necesita estar autenticado para acceder a los recursos
+	 * L es peticiones a los endpoint /auth/** y sus hijos no necesitan estar autenticados para acceder a los recursos
+	 * el resto de peticiones a los endpoint se necesita estar autenticado para acceder a los recursos
 	 * 
 	 * Para todas las peticiones se ejecuta primero el filtro ".addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)" 
 	 *

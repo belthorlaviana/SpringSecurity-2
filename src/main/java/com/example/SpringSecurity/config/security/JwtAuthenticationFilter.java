@@ -1,4 +1,4 @@
-package com.example.SpringSecurity.securityconfig;
+package com.example.SpringSecurity.config.security;
 
 import java.io.IOException;
 
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import com.example.SpringSecurity.service.JwtService;
+import com.example.SpringSecurity.service.security.JwtService;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -21,16 +21,33 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class JwtAuthenticationFilter.
+ */
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 	
+	/** The jwt service. */
 	@Autowired
 	private JwtService jwtService;
 	
+	/** The user detail service. */
 	@Autowired
 	private UserDetailsService userDetailService;
+	
 
+	/**
+	 * Do filter internal.
+	 * este metodo se ejecuta al principio de cada ejecucion para la utenticación
+	 *
+	 * @param request the request
+	 * @param response the response
+	 * @param filterChain the filter chain
+	 * @throws ServletException the servlet exception
+	 * @throws IOException Signals that an I/O exception has occurred.
+	 */
 	 @Override
 	    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 	            throws ServletException, IOException {
@@ -38,6 +55,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 	        final String token = getTokenFromRequest(request);
 	        final String username;
 
+	        //si en la peticion nollega el token pues no hace nada y sale del metodo con el return
 	        if (token==null)
 	        {
 	            filterChain.doFilter(request, response);
@@ -67,6 +85,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 	        filterChain.doFilter(request, response);
 	    }
 	
+    /**
+     * Gets the token from request.
+     *
+     * @param request the request
+     * @return the token from request
+     */
     private String getTokenFromRequest(HttpServletRequest request) {
         final String authHeader=request.getHeader(HttpHeaders.AUTHORIZATION);
 

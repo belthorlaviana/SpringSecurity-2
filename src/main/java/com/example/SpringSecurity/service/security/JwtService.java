@@ -1,4 +1,4 @@
-package com.example.SpringSecurity.service;
+package com.example.SpringSecurity.service.security;
 
 import java.util.function.Function;
 import org.springframework.security.core.userdetails.UserDetails;

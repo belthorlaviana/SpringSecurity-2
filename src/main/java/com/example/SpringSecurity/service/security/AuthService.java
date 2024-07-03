@@ -1,4 +1,4 @@
-package com.example.SpringSecurity.service;
+package com.example.SpringSecurity.service.security;
 
 import com.example.SpringSecurity.dto.auth.request.LoginRequest;
 import com.example.SpringSecurity.dto.auth.request.RegisterRequest;

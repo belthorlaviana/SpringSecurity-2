@@ -1,4 +1,4 @@
-package com.example.SpringSecurity.service;
+package com.example.SpringSecurity.service.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -13,6 +13,7 @@ import com.example.SpringSecurity.dto.auth.request.RegisterRequest;
 import com.example.SpringSecurity.dto.auth.response.AuthResponse;
 import com.example.SpringSecurity.entity.User;
 import com.example.SpringSecurity.enums.Role;
+import com.example.SpringSecurity.service.UserService;
 
 /**
  * The Class AuthServiceImpl.
