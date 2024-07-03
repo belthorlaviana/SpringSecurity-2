@@ -21,84 +21,77 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class JwtAuthenticationFilter.
  */
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
-	
+
 	/** The jwt service. */
 	@Autowired
 	private JwtService jwtService;
-	
+
 	/** The user detail service. */
 	@Autowired
 	private UserDetailsService userDetailService;
-	
 
 	/**
-	 * Do filter internal.
-	 * este metodo se ejecuta al principio de cada ejecucion para la utenticación
+	 * Do filter internal. este metodo se ejecuta al principio de cada ejecucion
+	 * para la utenticación
 	 *
-	 * @param request the request
-	 * @param response the response
+	 * @param request     the request
+	 * @param response    the response
 	 * @param filterChain the filter chain
 	 * @throws ServletException the servlet exception
-	 * @throws IOException Signals that an I/O exception has occurred.
+	 * @throws IOException      Signals that an I/O exception has occurred.
 	 */
-	 @Override
-	    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-	            throws ServletException, IOException {
-	       
-	        final String token = getTokenFromRequest(request);
-	        final String username;
+	@Override
+	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+			throws ServletException, IOException {
 
-	        //si en la peticion nollega el token pues no hace nada y sale del metodo con el return
-	        if (token==null)
-	        {
-	            filterChain.doFilter(request, response);
-	            return;
-	        }
+		final String token = getTokenFromRequest(request);
+		final String username;
 
-	        username=jwtService.getUsernameFromToken(token);
+		// si en la peticion nollega el token pues no hace nada y sale del metodo con el
+		// return
+		if (token == null) {
+			filterChain.doFilter(request, response);
+			return;
+		}
 
-	        if (username!=null && SecurityContextHolder.getContext().getAuthentication()==null)
-	        {
-	            UserDetails userDetails=userDetailService.loadUserByUsername(username);
+		username = jwtService.getUsernameFromToken(token);
 
-	            if (jwtService.isTokenValid(token, userDetails))
-	            {
-	                UsernamePasswordAuthenticationToken authToken= new UsernamePasswordAuthenticationToken(
-	                    userDetails,
-	                    null,
-	                    userDetails.getAuthorities());
+		if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+			UserDetails userDetails = userDetailService.loadUserByUsername(username);
 
-	                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+			if (jwtService.isTokenValid(token, userDetails)) {
+				UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails,
+						null, userDetails.getAuthorities());
 
-	                SecurityContextHolder.getContext().setAuthentication(authToken);
-	            }
+				authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
-	        }
-	        
-	        filterChain.doFilter(request, response);
-	    }
-	
-    /**
-     * Gets the token from request.
-     *
-     * @param request the request
-     * @return the token from request
-     */
-    private String getTokenFromRequest(HttpServletRequest request) {
-        final String authHeader=request.getHeader(HttpHeaders.AUTHORIZATION);
+				SecurityContextHolder.getContext().setAuthentication(authToken);
+			}
 
-        if(StringUtils.hasText(authHeader) && authHeader.startsWith("Bearer "))
-        {
-            return authHeader.substring(7);
-        }
-        return null;
-    }
+		}
+
+		filterChain.doFilter(request, response);
+	}
+
+	/**
+	 * Gets the token from request.
+	 *
+	 * @param request the request
+	 * @return the token from request
+	 */
+	private String getTokenFromRequest(HttpServletRequest request) {
+		final String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
+
+		if (StringUtils.hasText(authHeader) && authHeader.startsWith("Bearer ")) {
+			return authHeader.substring(7);
+		}
+		return null;
+	}
 
 }

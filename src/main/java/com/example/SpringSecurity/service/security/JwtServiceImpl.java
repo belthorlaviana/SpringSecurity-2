@@ -24,7 +24,6 @@ public class JwtServiceImpl implements JwtService {
 	/** The Constant SECRET_KEY. */
 	private static final String SECRET_KEY = "586E3272357538782F413F4428472B4B6250655368566B597033733676397924";
 
-	
 	/**
 	 * Gets the token.
 	 *
@@ -36,7 +35,7 @@ public class JwtServiceImpl implements JwtService {
 
 		return getToken(new HashMap<>(), user);
 	}
-	
+
 	/**
 	 * Gets the username from token.
 	 *
@@ -52,7 +51,7 @@ public class JwtServiceImpl implements JwtService {
 	/**
 	 * Checks if is token valid.
 	 *
-	 * @param token the token
+	 * @param token       the token
 	 * @param userDetails the user details
 	 * @return true, if is token valid
 	 */
@@ -62,12 +61,12 @@ public class JwtServiceImpl implements JwtService {
 		final String username = getUsernameFromToken(token);
 		return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
 	}
-	
+
 	/**
 	 * Gets the claim.
 	 *
-	 * @param <T> the generic type
-	 * @param token the token
+	 * @param <T>            the generic type
+	 * @param token          the token
 	 * @param claimsResolver the claims resolver
 	 * @return the claim
 	 */
@@ -83,7 +82,7 @@ public class JwtServiceImpl implements JwtService {
 	 * Gets the token.
 	 *
 	 * @param extraClaims the extra claims
-	 * @param user the user
+	 * @param user        the user
 	 * @return the token
 	 */
 	private String getToken(Map<String, Object> extraClaims, UserDetails user) {
@@ -92,8 +91,13 @@ public class JwtServiceImpl implements JwtService {
 		Date now = new Date(nowMillis);
 		Date exp = new Date(nowMillis + 1000 * 60 * 24); // 24 minutos de expiración
 
-		return Jwts.builder().claims(extraClaims).subject(user.getUsername()).issuedAt(now).expiration(exp)
-				.signWith(getKey()).compact();
+		return Jwts.builder()
+				.claims(extraClaims)
+				.subject(user.getUsername())
+				.issuedAt(now)
+				.expiration(exp)
+				.signWith(getKey())
+				.compact();
 	}
 
 	/**

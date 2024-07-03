@@ -9,26 +9,45 @@ import org.springframework.stereotype.Service;
 import com.example.SpringSecurity.entity.Customer;
 import com.example.SpringSecurity.repository.CustomerRepository;
 
+/**
+ * The Class CustomerServiceImpl.
+ */
 @Service
 public class CustomerServiceImpl implements CustomerService {
-	
-	
-    @Autowired
-    private CustomerRepository customerRepository;
-	
 
+	/** The customer repository. */
+	@Autowired
+	private CustomerRepository customerRepository;
+
+	/**
+	 * Gets the customer by name.
+	 *
+	 * @param name the name
+	 * @return the customer by name
+	 */
 	@Override
 	public Optional<Customer> getCustomerByName(String name) {
-		
+
 		return customerRepository.getCustomerByName(name);
 	}
 
+	/**
+	 * Gets the customer by id.
+	 *
+	 * @param id the id
+	 * @return the customer by id
+	 */
 	@Override
 	public Optional<Customer> getCustomerById(String id) {
 
 		return customerRepository.getCustomerById(id);
 	}
 
+	/**
+	 * Gets the all customers.
+	 *
+	 * @return the all customers
+	 */
 	@Override
 	public List<Customer> getAllCustomers() {
 
