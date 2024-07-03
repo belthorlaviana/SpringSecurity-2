@@ -14,14 +14,23 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.SpringSecurity.entity.Customer;
 import com.example.SpringSecurity.service.CustomerService;
 
+/**
+ * The Class CustomerController.
+ */
 @RestController
 @RequestMapping("/customers")
 public class CustomerController {
 
+    /** The customer service. */
     @Autowired
     private CustomerService customerService;
     
     
+    /**
+     * Gets the all customers.
+     *
+     * @return the all customers
+     */
     @GetMapping
     public ResponseEntity<List<Customer>> getAllCustomers() {
         List<Customer> customers = customerService.getAllCustomers();
@@ -29,6 +38,12 @@ public class CustomerController {
     }
     
 
+    /**
+     * Gets the customer by id.
+     *
+     * @param id the id
+     * @return the customer by id
+     */
     @GetMapping("/{id}")
     public ResponseEntity<Customer> getCustomerById(@PathVariable String id) {
         Optional<Customer> customer = customerService.getCustomerById(id);
@@ -36,7 +51,12 @@ public class CustomerController {
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
     //FORMAS DE HACER LA RESPONSE
-    //forma 1 con map
+    /**
+     * Gets the customer by name.
+     *
+     * @param name the name
+     * @return the customer by name
+     */
     @GetMapping("/name/{name}")
     public ResponseEntity<Customer> getCustomerByName(@PathVariable String name) {
         Optional<Customer> customer = customerService.getCustomerByName(name);
@@ -44,7 +64,12 @@ public class CustomerController {
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
     
-    //forma 2 con map
+    /**
+     * Gets the customer by name forma 2.
+     *
+     * @param name the name
+     * @return the customer by name forma 2
+     */
     @GetMapping("/name2/{name}")
     public ResponseEntity<Customer> getCustomerByName_forma_2(@PathVariable String name) {
         Optional<Customer> customer = customerService.getCustomerByName(name);
@@ -53,7 +78,12 @@ public class CustomerController {
             .orElseGet(() -> new ResponseEntity<>(null, HttpStatus.NOT_FOUND));
     }
     
-    //forma 3 clasica
+    /**
+     * Gets the customer by name forma 3.
+     *
+     * @param name the name
+     * @return the customer by name forma 3
+     */
     @GetMapping("/name3/{name}")
     public ResponseEntity<Customer> getCustomerByName_forma_3(@PathVariable String name) {
         Optional<Customer> customer = customerService.getCustomerByName(name);
@@ -63,7 +93,13 @@ public class CustomerController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
-    //forma 4 clasica
+    
+    /**
+     * Gets the customer by name forma 4.
+     *
+     * @param name the name
+     * @return the customer by name forma 4
+     */
     @GetMapping("/name4/{name}")
     public ResponseEntity<Customer> getCustomerByName_forma_4(@PathVariable String name) {
         Optional<Customer> customer = customerService.getCustomerByName(name);

@@ -92,12 +92,12 @@ public class JwtServiceImpl implements JwtService {
 		Date exp = new Date(nowMillis + 1000 * 60 * 24); // 24 minutos de expiración
 
 		return Jwts.builder()
-				.claims(extraClaims)
-				.subject(user.getUsername())
-				.issuedAt(now)
-				.expiration(exp)
-				.signWith(getKey())
-				.compact();
+		           .claims(extraClaims)
+		           .subject(user.getUsername())
+		           .issuedAt(now)
+		           .expiration(exp)
+		           .signWith(getKey())
+		           .compact();
 	}
 
 	/**
@@ -120,7 +120,11 @@ public class JwtServiceImpl implements JwtService {
 	 */
 	private Claims getAllClaims(String token) {
 
-		return Jwts.parser().verifyWith(getKey()).build().parseSignedClaims(token).getPayload();
+		return Jwts.parser()
+		           .verifyWith(getKey())
+		           .build()
+		           .parseSignedClaims(token)
+		           .getPayload();
 	}
 
 	/**

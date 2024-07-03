@@ -45,14 +45,15 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http.authorizeHttpRequests(authorizeRequests -> authorizeRequests.requestMatchers("/auth/**")
-				.permitAll()
-				.anyRequest()
-				.authenticated()).sessionManagement(sessionManager -> {
-					sessionManager.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-				})
-				.authenticationProvider(authProvider)
-				.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-				.csrf(csrf -> csrf.disable()); // Disable CSRF for simplicity
+		                                                                 .permitAll()
+		                                                                 .anyRequest()
+		                                                                 .authenticated())
+		    .sessionManagement(sessionManager -> {
+			    sessionManager.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+		    })
+		    .authenticationProvider(authProvider)
+		    .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+		    .csrf(csrf -> csrf.disable()); // Disable CSRF for simplicity
 
 		return http.build();
 	}

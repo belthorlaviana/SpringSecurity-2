@@ -17,6 +17,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * The Class User.
+ */
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -24,22 +27,35 @@ import lombok.NoArgsConstructor;
 @Document(collection = "users")
 public class User implements UserDetails {
 
+	/** The id. */
 	@Id
 	private String id;
+	
+	/** The username. */
 	@Indexed(unique = true, background = true)
 	private String username;
 
+	/** The password. */
 	private String password;
 
+	/** The first name. */
 	private String firstName;
 
+	/** The last name. */
 	private String lastName;
 
+	/** The country. */
 	private String country;
 
+	/** The role. */
 	private Role role;
 
 	
+	/**
+	 * Gets the authorities.
+	 *
+	 * @return the authorities
+	 */
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
 		

@@ -24,7 +24,6 @@ public class AuthenticationConfig {
 	@Autowired
 	private UserService userService;
 
-	
 	/**
 	 * Authentication manager.
 	 *
@@ -33,7 +32,8 @@ public class AuthenticationConfig {
 	 * @throws Exception the exception
 	 */
 	@Bean
-	public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+	public AuthenticationManager authenticationManager(AuthenticationConfiguration config)
+	        throws Exception {
 		return config.getAuthenticationManager();
 	}
 
@@ -68,6 +68,7 @@ public class AuthenticationConfig {
 	@Bean
 	public UserDetailsService userDetailService() {
 		return username -> userService.findUserByusername(username)
-				.orElseThrow(() -> new UsernameNotFoundException("User not fournd"));
+		                              .orElseThrow(() -> new UsernameNotFoundException(
+		                                      "User not fournd"));
 	}
 }

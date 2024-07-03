@@ -47,8 +47,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 	 * @throws IOException      Signals that an I/O exception has occurred.
 	 */
 	@Override
-	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-			throws ServletException, IOException {
+	protected void doFilterInternal(HttpServletRequest request,
+	        HttpServletResponse response, FilterChain filterChain)
+	        throws ServletException, IOException {
 
 		final String token = getTokenFromRequest(request);
 		final String username;
@@ -62,12 +63,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
 		username = jwtService.getUsernameFromToken(token);
 
-		if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+		if (username != null
+		        && SecurityContextHolder.getContext().getAuthentication() == null) {
 			UserDetails userDetails = userDetailService.loadUserByUsername(username);
 
 			if (jwtService.isTokenValid(token, userDetails)) {
-				UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails,
-						null, userDetails.getAuthorities());
+				UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+				        userDetails, null, userDetails.getAuthorities());
 
 				authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 

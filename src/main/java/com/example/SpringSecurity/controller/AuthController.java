@@ -22,8 +22,7 @@ public class AuthController {
 	/** The auth service. */
 	@Autowired
 	private AuthService authService;
-	
-	
+
 	/**
 	 * Login.
 	 *
@@ -35,7 +34,7 @@ public class AuthController {
 
 		return ResponseEntity.ok(authService.login(request));
 	}
-	
+
 	/**
 	 * Register.
 	 *

@@ -5,13 +5,18 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * The Class LoginRequest.
+ */
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 @Data
 public class LoginRequest {
 
-    private String username;
-    
-    private String password;
+	/** The username. */
+	private String username;
+
+	/** The password. */
+	private String password;
 }
