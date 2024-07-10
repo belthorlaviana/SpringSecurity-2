@@ -5,11 +5,13 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * The Class Customer.
  */
 @AllArgsConstructor
+@NoArgsConstructor
 @Data
 @Document(collection = "customers")
 public class Customer {
