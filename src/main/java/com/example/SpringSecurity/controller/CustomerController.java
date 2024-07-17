@@ -12,8 +12,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.SpringSecurity.entity.Customer;
+import com.example.SpringSecurity.exceptions.CustomerNotFoundException;
 import com.example.SpringSecurity.service.CustomerService;
 
+// TODO: Auto-generated Javadoc
 /**
  * The Class CustomerController.
  */
@@ -63,6 +65,22 @@ public class CustomerController {
 		return customer.map(ResponseEntity::ok)
 		               .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND)
 		                                              .build());
+	}
+
+	/**
+	 * Esta forma es un ejemplo de como usar el GlobalExceptionHandler cuando no se encuentra el usuario filtrado por nombre
+	 * en vez de devolver un codigo 200 con el body vacio lo que se hace es devolver un 404 todo gestionado por el GlobalExceptionHandler.
+	 *
+	 * @param name the name
+	 * @return the customer by name con exception
+	 */
+	@GetMapping("/name404/{name}")
+	public ResponseEntity<Customer> getCustomerByName_con_exception(
+	        @PathVariable String name) {
+		Optional<Customer> customer = customerService.getCustomerByName(name);
+		return customer.map(ResponseEntity::ok)
+		               .orElseThrow(() -> new CustomerNotFoundException(
+		                       "User not found with name: " + name));
 	}
 
 	/**
