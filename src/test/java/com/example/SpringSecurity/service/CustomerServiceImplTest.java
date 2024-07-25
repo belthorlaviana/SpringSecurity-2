@@ -2,8 +2,10 @@ package com.example.SpringSecurity.service;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -21,6 +23,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -37,7 +41,9 @@ public class CustomerServiceImplTest {
 	@Mock
 	private CustomerRepository customerRepository;
 	@InjectMocks
-	private CustomerServiceImpl customerServiceImpl;
+	private CustomerServiceImpl customerServiceImpl;// el @injectMocks debe ser sobre la implementacion "CustomerServiceImpl" ,no sobre la interfaz.
+	@Captor
+	private ArgumentCaptor<String> captor;
 	
 	private Customer customer1, customer2, customer3;
 
@@ -60,6 +66,7 @@ public class CustomerServiceImplTest {
 		customer3.setContact("pepito@gmail.com");
 	}
 
+	
 	
 	@Test
 	@DisplayName("*getCustomerByNameTest***get customer filter by name")
@@ -184,7 +191,32 @@ public class CustomerServiceImplTest {
 	}
 	
 	
-
+	
+	//Test para validar argumentos que se pasan a metodos
+	@Test
+	@DisplayName("*getCustomerByIdTest***get customer filter by id")
+ 	void getCustomerByIdTest_argumentCaptorTest() {
+		//simulation
+		when(customerRepository.getCustomerById(anyString())).thenReturn(Optional.of(customer2));
+		//service call
+		Optional<Customer> customerResponse=customerServiceImpl.getCustomerById("2");
+		//argumentCaptor
+		//HAY DOS FORMES DE HACELO, UNA YE ESTA DE ABAJO  LA OTRA YE CON UNA ANOTACION, LA LINEA SIGUIENTE SE COMENTA PARA QUE FUNCIONE LA ANOTACION
+		//ArgumentCaptor<String> captor= ArgumentCaptor.forClass(String.class);// el String.class YE POR EL TIPO DE DATO QUE LLEGA POR PARAMETRO
+		//verify
+		verify(customerRepository).getCustomerById(captor.capture());//VA A CAPTURAR EL ARGUMENTO QUE LE LLEGA AL METODO DEL REPOSITORY
+        verify(customerRepository, times(1)).getCustomerById("2");
+		//assert
+		assertAll("customer",
+			    () -> assertTrue(customerResponse.isPresent(), "Customer should be present"),
+			    () -> assertEquals("2", customerResponse.get().getId(), "ID should be 1"),
+			    () -> assertEquals("vins laviana", customerResponse.get().getName(), "Name should be John Doe"),
+		        () -> assertEquals("2", captor.getValue(), "the parameter is: 2")//RECOJO EL VALOR DEL PARAMETRO Y COMPARO CON "2"
+			);
+	}
+	
+	
+	
 	@Test
 	@DisplayName("*getAllCustomersTest***get all customers")
 	void getAllCustomersTest() {
@@ -193,11 +225,40 @@ public class CustomerServiceImplTest {
 		ArrayList<Customer> customerList = new ArrayList<>(List.of(customerArray));
 		//simulation
 		when(customerRepository.findAll()).thenReturn(customerList);
-		//service call
+		//service call.
 		List<Customer> customerResponse=customerServiceImpl.getAllCustomers();
 		//assert
 		assertEquals(3, customerResponse.size(), "size should be 3");
 		//verify
         verify(customerRepository, times(1)).findAll();
+
 	}	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	/*
+	 * *****NOTAS****
+	 * 
+	 * **1**
+	 * EL 
+	 * when(customerRepository.findAll()).thenThrow(Exception.class); 
+	 * SE UTILIZA CUANDO EL METODO A TESTEAR RETORNA UN TIPO DE DATO
+	 * PERO SI EL METODO A TESTEAR ES DE TIPO VOID NO SE PUEDE PROBAR EXCEPCIONES ASI DEBERIA SER ALGO ASI:
+	 * doThrow(Exception.class).when(customerRepository).metodoVoid();
+	 * 
+	 * luego se hace el assert
+	 * 
+	 *	 assertThrows(Exception.class, ()->{
+	 *      	service.metodovoiblalva();
+	 *   })
+	 * 
+	 */
+	
+	
 }
