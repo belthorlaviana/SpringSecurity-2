@@ -1,5 +1,6 @@
 # SpringSecurity-2
-## Prueba de springSecurity con jason web token, voy a explicar un poco como funciona y donde estan las claves
+## Prueba de springSecurity con json web token.
+
 ### 1-configuración de seguridad
 La clase de configuración de seguridad está en "SecurityConfig".
 
@@ -13,3 +14,5 @@ se hace a través del Bean "authenticationManager" que está definido en la clas
 definido en la misma clase de configuración. si todo esta bien y el usuario y la contraseña estan en la base de datos devolverá un token para utilizar en futuras llamadas que requieran autenticación.
 
 mas info y explicacion detallada en la documentacion del proyecto, chatgpt o en video explicativo.
+
+### además se incluye manejo avanzado de excepciones con @ControllerAdvice y @ExceptionHandler y test unitarios avanzados con mockito y junit
