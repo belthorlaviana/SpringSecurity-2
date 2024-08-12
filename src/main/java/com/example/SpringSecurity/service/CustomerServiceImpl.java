@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import com.example.SpringSecurity.entity.Customer;
 import com.example.SpringSecurity.repository.CustomerRepository;
 
+// TODO: Auto-generated Javadoc
 /**
  * The Class CustomerServiceImpl.
  */
@@ -52,6 +53,17 @@ public class CustomerServiceImpl implements CustomerService {
 	public List<Customer> getAllCustomers() {
 
 		return customerRepository.findAll();
+	}
+
+	/**
+	 * Insert customer.
+	 *
+	 * @param customer the customer
+	 * @return the customer
+	 */
+	public Customer insertCustomer(Customer customer) {
+
+		return customerRepository.save(customer);
 	}
 
 }

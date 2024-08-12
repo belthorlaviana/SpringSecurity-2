@@ -32,4 +32,12 @@ public interface CustomerService {
 	 * @return the all customers
 	 */
 	List<Customer> getAllCustomers();
+
+	/**
+	 * Insert customer.
+	 *
+	 * @param customer the customer
+	 * @return the customer
+	 */
+	Customer insertCustomer(Customer customer);
 }
