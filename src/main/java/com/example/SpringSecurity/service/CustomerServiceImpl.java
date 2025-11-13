@@ -8,8 +8,8 @@ import org.springframework.stereotype.Service;
 
 import com.example.SpringSecurity.entity.Customer;
 import com.example.SpringSecurity.repository.CustomerRepository;
+import com.mongodb.DuplicateKeyException;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class CustomerServiceImpl.
  */
@@ -62,8 +62,13 @@ public class CustomerServiceImpl implements CustomerService {
 	 * @return the customer
 	 */
 	public Customer insertCustomer(Customer customer) {
-
-		return customerRepository.save(customer);
-	}
+        try {
+            return customerRepository.save(customer);
+        } catch (DuplicateKeyException e) {
+            // Se lanza si ya existe un cliente con el mismo nombre
+            throw new IllegalArgumentException(
+                "Ya existe un cliente con el nombre: " + customer.getName());
+        }
+    }
 
 }
