@@ -1,18 +1,28 @@
-# SpringSecurity-2
-## Prueba de springSecurity con json web token.
+# 📌 ¿Como funciona la clase de AuthenticationConfig  
 
-### 1-configuración de seguridad
-La clase de configuración de seguridad está en "SecurityConfig".
+### 📌 AuthenticationManager
+- Es la interfaz principal que se encarga de la autenticación en Spring Security.  
+- Cuando un usuario intenta loguearse, Spring Security construye 
+un objeto Authentication con el username y password que ingresó.  
+- Ese objeto se envía al AuthenticationManager.  
+- El AuthenticationManager no valida directamente las credenciales.
+En cambio, delegará esa tarea a uno o varios **AuthenticationProvider** que tenga configurados.  
 
-### 2-filtros
-Dentro de la clase del punto anterior se añade un filtro, este se ejecutará antes de cada llamada, y evalua si la petición contiene token o no,
-en caso de contener token evalua si es valido o ha expirado, en caso de no contener token, no hace nada.
+### 📌 AuthenticationProvider
+- Dentro de este bean tenemos el objeto **DaoAuthenticationProvider** que 
+llama a UserDetailsService para cargar el usuario.
+- Spring compara la contraseña usando PasswordEncoder.  
+Si todo es correcto:  
+-> Se crea un Authentication exitoso.  
+-> El usuario queda autenticado en el contexto de seguridad (SecurityContext).<br>
 
-### 3-Login:
-Cuando llega una petición de login con su usuario y contraseña al controlador, este llama al servicio "AuthServiceImpl" entra por el metodo "login" que este llama en su interior al metodo "authenticationManager.authenticate", esta llamada 
-se hace a través del Bean "authenticationManager" que está definido en la clase de configuración  "AuthenticationConfig", este "authenticationManager" a su vez delega la autenticación del usuario en el Bean "AuthenticationProvider" tambien 
-definido en la misma clase de configuración. si todo esta bien y el usuario y la contraseña estan en la base de datos devolverá un token para utilizar en futuras llamadas que requieran autenticación.
+### 📌 UserDetailsService 
+- Este bean le dice a Spring Security cómo obtener la información del usuario.
+- El método **loadUserByUsername** devuelve un **UserDetails**, que es el objeto que Spring Security usa internamente para verificar credenciales y roles.
+- Si no encuentra al usuario, lanza UsernameNotFoundException.
 
-mas info y explicacion detallada en la documentacion del proyecto, chatgpt o en video explicativo.
 
-### además se incluye manejo avanzado de excepciones con @ControllerAdvice y @ExceptionHandler y test unitarios avanzados con mockito y junit
+### 📌 PasswordEncoder
+- Spring Security necesita un encoder para verificar contraseñas.
+- Aquí se usa BCrypt, que es un algoritmo de hashing seguro.
+- Durante el login, Spring compara la contraseña ingresada por el usuario con la contraseña almacenada en la base de datos usando este encoder.    

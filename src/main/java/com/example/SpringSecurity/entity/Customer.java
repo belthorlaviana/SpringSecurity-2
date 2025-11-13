@@ -1,6 +1,7 @@
 package com.example.SpringSecurity.entity;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import lombok.AllArgsConstructor;
@@ -23,6 +24,7 @@ public class Customer {
 	private String id;
 
 	/** The name. */
+	@Indexed(unique = true)
 	private String name;
 
 	/** The contact. */
